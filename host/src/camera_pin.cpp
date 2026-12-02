@@ -1,4 +1,5 @@
 #include "camera_pin.hpp"
+#include <ma_compat/fp_charconv.hpp>
 
 #include "abi.hpp"
 #include "thread.hpp"
@@ -14,7 +15,7 @@ bool parse_vec(std::string_view text, float (&out)[3]) {
     for (int i = 0; i < 3; ++i) {
         auto comma = text.find(',');
         std::string_view part = text.substr(0, comma);
-        auto [end, ec] = std::from_chars(part.data(), part.data() + part.size(), out[i]);
+        auto [end, ec] = ma::compat::from_chars_fp(part.data(), part.data() + part.size(), out[i]);
         if (ec != std::errc{} || end != part.data() + part.size()) {
             return false;
         }

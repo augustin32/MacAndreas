@@ -32,7 +32,7 @@ class BinaryTests(unittest.TestCase):
         self.assertIn("LLVM bitcode", reasons("x.dat", b"\xde\xc0\x17\x0b\x00\x00\x00\x00"))
 
     def test_textual_ir_rejected(self):
-        ir = b'target triple = "arm64-apple-macosx26.0.0"\n\ndefine void @sub_401000() {\n  ret void\n}\n'
+        ir = b'target triple = "arm64-apple-macosx15.0.0"\n\ndefine void @sub_401000() {\n  ret void\n}\n'
         self.assertIn("LLVM textual IR", reasons("lifted.txt", ir))
 
     def test_macho_and_archive_rejected(self):

@@ -1,4 +1,5 @@
 #include "guest_calls.hpp"
+#include <ma_compat/fp_charconv.hpp>
 
 #include "abi.hpp"
 #include "guest_memory.hpp"
@@ -57,7 +58,7 @@ std::optional<uint32_t> parse_word(std::string_view text, bool deref = false) {
     if (text.back() == 'f') {
         float f = 0;
         auto body = text.substr(0, text.size() - 1);
-        auto [end, ec] = std::from_chars(body.data(), body.data() + body.size(), f);
+        auto [end, ec] = ma::compat::from_chars_fp(body.data(), body.data() + body.size(), f);
         if (ec != std::errc{} || end != body.data() + body.size()) {
             return std::nullopt;
         }

@@ -15,7 +15,7 @@ CASES = [
     (0x005807C0, 32),
 ]
 
-HOST_TRIPLE = "arm64-apple-macosx26.0.0"
+HOST_TRIPLE = "arm64-apple-macosx15.0.0"
 
 
 def find_exe(game_dir: Path):

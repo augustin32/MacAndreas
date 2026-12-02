@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 
-set(CMAKE_OSX_DEPLOYMENT_TARGET "26.0" CACHE STRING "Minimum macOS version")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "15.0" CACHE STRING "Minimum macOS version")
 set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Target architecture")
 
 project(MacAndreas VERSION 0.0.1 LANGUAGES C CXX)
@@ -25,6 +25,7 @@ set(MACANDREAS_LLVM_CLANG "${MACANDREAS_LLVM_PREFIX}/bin/clang"
 set(MACANDREAS_REMILL_LIFT "${CMAKE_SOURCE_DIR}/.cache/remill/install/bin/remill-lift-${MACANDREAS_LLVM_MAJOR}"
     CACHE FILEPATH "remill-lift built by tools/recomp/setup-remill.sh")
 
+include_directories("${CMAKE_SOURCE_DIR}/runtime/compat/include")
 add_compile_options(-Wall -Wextra -Wpedantic -Werror=return-type)
 
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)

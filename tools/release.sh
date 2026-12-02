@@ -115,7 +115,7 @@ sign() {
 }
 if [ "$sign_identity" = "-" ]; then
     sign() {
-        codesign --force --options runtime --sign - "$@"
+        codesign --force --sign - "$@"
     }
 fi
 for lib in "$app"/Contents/Frameworks/*.dylib; do

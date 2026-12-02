@@ -1,4 +1,5 @@
 #include "macandreas/settings.hpp"
+#include <ma_compat/fp_charconv.hpp>
 
 #include <algorithm>
 #include <charconv>
@@ -73,7 +74,7 @@ std::optional<int64_t> parse_int(std::string_view v) {
 
 std::optional<double> parse_number(std::string_view v) {
     double out = 0;
-    auto [ptr, ec] = std::from_chars(v.data(), v.data() + v.size(), out);
+    auto [ptr, ec] = ma::compat::from_chars_fp(v.data(), v.data() + v.size(), out);
     if (ec != std::errc() || ptr != v.data() + v.size() || v.empty() || !std::isfinite(out)) {
         return std::nullopt;
     }

@@ -253,11 +253,11 @@ int link_dylib(const fs::path& dir, const fs::path& output, const std::optional<
         fs::path stub = output.parent_path() / "libSystem.tbd";
         std::ofstream(stub) << "--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64-macos ]\n"
                                "install-name: '/usr/lib/libSystem.B.dylib'\ncurrent-version: 1351\n...\n";
-        argv = {linker->string(), "-arch", "arm64", "-platform_version", "macos", "26.0", "26.0", "-dylib", "-o",
+        argv = {linker->string(), "-arch", "arm64", "-platform_version", "macos", "15.0", "26.0", "-dylib", "-o",
                 output.string(), "-install_name", "@rpath/" + output.filename().string(), "-undefined",
                 "dynamic_lookup", stub.string()};
     } else {
-        argv = {"/usr/bin/xcrun", "clang", "-arch", "arm64", "-mmacosx-version-min=26.0", "-dynamiclib", "-o",
+        argv = {"/usr/bin/xcrun", "clang", "-arch", "arm64", "-mmacosx-version-min=15.0", "-dynamiclib", "-o",
                 output.string(), "-install_name", "@rpath/" + output.filename().string(),
                 "-Wl,-undefined,dynamic_lookup", "-Wl,-no_warn_duplicate_libraries"};
     }

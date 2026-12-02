@@ -8,7 +8,7 @@
 
 namespace ma::recomp {
 
-inline constexpr const char* kHostTriple = "arm64-apple-macosx26.0.0";
+inline constexpr const char* kHostTriple = "arm64-apple-macosx15.0.0";
 inline constexpr const char* kHostCpu = "apple-m1";
 
 struct CompileOptions {

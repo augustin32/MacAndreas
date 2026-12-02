@@ -17,11 +17,11 @@ if [[ "$(git -C "$src" rev-parse HEAD 2>/dev/null)" != "$REMILL_COMMIT" ]]; then
     git -C "$src" checkout -q FETCH_HEAD
 fi
 
-export MACOSX_DEPLOYMENT_TARGET=26.0
+export MACOSX_DEPLOYMENT_TARGET=15.0
 
 cmake -G Ninja -S "$src/dependencies" -B "$src/dependencies/build" \
     -DUSE_EXTERNAL_LLVM=ON "-DCMAKE_PREFIX_PATH:PATH=$llvm_prefix" \
-    -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0
+    -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
 cmake --build "$src/dependencies/build"
 
 cmake -G Ninja -S "$src" -B "$src/build" \
@@ -30,7 +30,7 @@ cmake -G Ninja -S "$src" -B "$src/build" \
     "-DCMAKE_C_COMPILER=$llvm_prefix/bin/clang" \
     "-DCMAKE_CXX_COMPILER=$llvm_prefix/bin/clang++" \
     "-DCMAKE_OSX_SYSROOT=$(xcrun --show-sdk-path)" \
-    -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0 \
+    -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 \
     "-DCMAKE_INSTALL_PREFIX=$src/install" \
     -DREMILL_ENABLE_TESTING=OFF
 cmake --build "$src/build"
