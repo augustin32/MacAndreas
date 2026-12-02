@@ -42,6 +42,7 @@ constexpr uint32_t kCalcScreenCoors = 0x0070ce30;
 constexpr uint32_t kRwEngineInstance = 0x00c97b24;
 
 constexpr uint32_t kTheCamera = 0x00b6f028;
+constexpr uint32_t kScanLastCameraForwardZ = 0x00b76884;
 constexpr uint32_t kScene = 0x00c17038;
 constexpr uint32_t kRsGlobalWidth = 0x00c17044;
 constexpr uint32_t kRsGlobalHeight = 0x00c17048;
@@ -1543,12 +1544,28 @@ Memory* update_timecycle(GuestState& s, uint32_t, Memory* m) {
     return m;
 }
 
+// Looking steeply down, CRenderer::ScanWorld's frustum footprint becomes a square around the camera
+// instead of a wedge ahead of it, so a raised LOD multiplier asks for high-detail models in every
+// direction at once. While those stream in, SetupEntityVisibility hides the buildings and their LODs,
+// the world draws empty and the scan costs 2-4x the frame time. Distant detail is out of view from
+// there anyway, so ease the multiplier back to the game's as the camera's forward z (from the
+// previous ScanWorld) goes from -0.55 to -0.80.
+float steep_view_draw_distance() {
+    const float k = state().draw_distance;
+    const float down = -mem::read<float>(kScanLastCameraForwardZ);
+    if (!std::isfinite(down) || down <= 0.55f) {
+        return k;
+    }
+    const float t = std::clamp((down - 0.55f) / 0.25f, 0.0f, 1.0f);
+    return k + (1.0f - k) * t;
+}
+
 Memory* process_camera(GuestState& s, uint32_t, Memory* m) {
     static std::atomic<bool> reached = false;
     const uint32_t camera = ecx(s);
     guest_call<Conv::thiscall>(s, redirect_original(), camera);
     if (exterior_view() && state().draw_distance != 1.0f) {
-        mem::write<float>(camera + 0xf0, mem::read<float>(camera + 0xf0) * state().draw_distance);
+        mem::write<float>(camera + 0xf0, mem::read<float>(camera + 0xf0) * steep_view_draw_distance());
         log_once(reached, "draw distance: the camera's LOD distance multiplier is scaled");
     }
     return_to_caller(s);
