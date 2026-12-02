@@ -8,6 +8,16 @@ GTA San Andreas for mac!
 
 The intent for this is to create the best possible version of GTA SA for modern mac systems.
 
+> **This is a fork of [chocoguy/MacAndreas](https://github.com/chocoguy/MacAndreas).** Changes here:
+> - Runs on **macOS 15 Sequoia** (upstream needs macOS 26). Every deployment target is 15.0, and
+>   floating-point `std::from_chars` (macOS 26-only in libc++) is replaced by a `strtod_l` shim in
+>   `runtime/compat/`.
+> - Ad hoc signed builds (no Developer ID) skip the hardened runtime, so the converter can load its bundled
+>   LLVM libraries.
+> - The in-app updater checks this fork's releases.
+> - Planned: a port of [V-HUD](https://github.com/gennariarmando/v-hud) with GTA V-style multi-weapon slots,
+>   both switchable in the launcher's mod settings.
+
 MacAndreas converts your own copy of GTA: San Andreas (PC, `gta_sa.exe` 1.0 US) into a native
 Apple Silicon program. SilentPatch, the Widescreen Fix and Project2DFX are built in. This
 repository contains no game code or assets
@@ -15,8 +25,9 @@ repository contains no game code or assets
 
 ### Install (If you just want to play)
 
-1. Download `MacAndreas.zip` from the latest [release](https://github.com/chocoguy/MacAndreas/releases),
-   unzip it and move `MacAndreas.app` to Applications. It is signed and notarized.
+1. Download `MacAndreas.zip` from the latest [release](https://github.com/augustin32/MacAndreas/releases),
+   unzip it and move `MacAndreas.app` to Applications. Builds of this fork are signed ad hoc, not notarized:
+   the first time, right-click the app, choose Open and confirm.
 2. Open it and choose (or drop) your GTA San Andreas folder. It needs the original 1.0 US
    `gta_sa.exe`; later versions have to be [Downgraded](https://github.com/xxanqw/gtasa-open-downgrader) first. MacAndreas only reads the folder.
 3. Click Convert. This takes 10 to 25 minutes and needs about 1.5 GB free while it runs; the
@@ -43,9 +54,9 @@ Nothing else needs installing: no Xcode, Homebrew or Command Line Tools. All of 
 
 Requirements:
 
-- Apple Silicon Mac, macOS 26 or later
+- Apple Silicon Mac, macOS 15 or later (built against the macOS 26 SDK, so Xcode 26)
 - Xcode command line tools, CMake 3.28+, Ninja
-- Homebrew `llvm@22` and `lld@22`
+- Homebrew `llvm@22`, `lld@22`, `libvorbis` and `libogg`
 - Ghidra 12.2 (developers regenerating `analysis/` only)
 
 ### Build

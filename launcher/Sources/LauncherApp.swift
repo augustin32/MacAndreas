@@ -55,6 +55,9 @@ struct LauncherApp: App {
             CommandGroup(replacing: .help) {
                 Button("Show Logs") { model.screen = .logs }
                 Button("MacAndreas on GitHub") {
+                    NSWorkspace.shared.open(URL(string: "https://github.com/\(UpdateChecker.repo)")!)
+                }
+                Button("Original MacAndreas by chocoguy") {
                     NSWorkspace.shared.open(URL(string: "https://github.com/chocoguy/MacAndreas")!)
                 }
             }

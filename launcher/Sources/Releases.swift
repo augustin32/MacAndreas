@@ -90,7 +90,7 @@ final class UpdateChecker: ObservableObject {
     }
 
     static var repo: String {
-        Bundle.main.object(forInfoDictionaryKey: "MacAndreasReleasesRepo") as? String ?? "chocoguy/MacAndreas"
+        Bundle.main.object(forInfoDictionaryKey: "MacAndreasReleasesRepo") as? String ?? "augustin32/MacAndreas"
     }
     static var currentVersion: SemVer? {
         SemVer(Bundle.main.object(forInfoDictionaryKey: "MacAndreasVersion") as? String ?? AppInfo.version)

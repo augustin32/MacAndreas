@@ -10,7 +10,7 @@ set(MACANDREAS_SHORT_VERSION "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3}
 math(EXPR MACANDREAS_BUILD_NUMBER "${CMAKE_MATCH_1} * 10000 + ${CMAKE_MATCH_2} * 100 + ${CMAKE_MATCH_3}")
 execute_process(COMMAND git rev-parse --short HEAD WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
     OUTPUT_VARIABLE MACANDREAS_COMMIT OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
-set(MACANDREAS_RELEASES_REPO "chocoguy/MacAndreas" CACHE STRING "GitHub repository the app checks for new releases")
+set(MACANDREAS_RELEASES_REPO "augustin32/MacAndreas" CACHE STRING "GitHub repository the app checks for new releases")
 set(MACANDREAS_SIGN_IDENTITY "-" CACHE STRING "Code signing identity for local bundles; tools/release.sh re-signs releases")
 find_program(MACANDREAS_LLD ld64.lld
     HINTS "/opt/homebrew/opt/lld@${MACANDREAS_LLVM_MAJOR}/bin" "${MACANDREAS_LLVM_PREFIX}/bin"
